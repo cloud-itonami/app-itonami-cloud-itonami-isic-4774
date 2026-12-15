@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4774
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.secondhandresalemarketplace.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4774")
+  (:iri-base "https://itonami.cloud/ns/secondhand-resale-marketplace#")
+
+  (class :secondhand-resale-marketplace/ResaleItem
+    (:extends [:kotoba/Resource])
+    (:implements [:secondhand-resale-marketplace/DomainGovernedArtifact])
+    (:primary-key :secondhand-resale-marketplace/entityId)
+    (:required [:secondhand-resale-marketplace/entityId :secondhand-resale-marketplace/itemTitle :secondhand-resale-marketplace/itemCategory :secondhand-resale-marketplace/conditionGrade :secondhand-resale-marketplace/askingPrice :secondhand-resale-marketplace/submittedAt :secondhand-resale-marketplace/isHighValue])
+    (:invariant "An item cannot be listed until its authentication verdict is 'authentic' and no unresolved stolen goods report exists.")
+    (:meaning "governs the state transitions of a resale item from intake through authentication, listing, and sale"))
+
+  (class :secondhand-resale-marketplace/AuthenticationVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:secondhand-resale-marketplace/DomainGovernedArtifact])
+    (:primary-key :secondhand-resale-marketplace/entityId)
+    (:required [:secondhand-resale-marketplace/entityId :secondhand-resale-marketplace/verdictStatus :secondhand-resale-marketplace/confidenceScore :secondhand-resale-marketplace/brandVerified :secondhand-resale-marketplace/counterfeitFlag :secondhand-resale-marketplace/verdictTimestamp :secondhand-resale-marketplace/reviewerNotes])
+    (:invariant "If counterfeitFlag is true on any AuthenticationVerdict, the associated ResaleItem must not reach MarketplaceListing status 'active'.")
+    (:meaning "enforces the counterfeit-flag-gate policy check before any listing activation"))
+
+  (class :secondhand-resale-marketplace/MarketplaceListing
+    (:extends [:kotoba/Resource])
+    (:implements [:secondhand-resale-marketplace/DomainGovernedArtifact])
+    (:primary-key :secondhand-resale-marketplace/entityId)
+    (:required [:secondhand-resale-marketplace/entityId :secondhand-resale-marketplace/listingPrice :secondhand-resale-marketplace/listingStatus :secondhand-resale-marketplace/listedAt :secondhand-resale-marketplace/viewCount :secondhand-resale-marketplace/isFeatured])
+    (:invariant "If any StolenGoodsReport linked to a ResaleItem has reportStatus 'confirmed', all downstream listings and transactions for that item must be")
+    (:meaning "enforces the stolen-goods-reporting-gate policy check as a hard blocking gate"))
+
+  (class :secondhand-resale-marketplace/SaleTransaction
+    (:extends [:kotoba/Resource])
+    (:implements [:secondhand-resale-marketplace/DomainGovernedArtifact])
+    (:primary-key :secondhand-resale-marketplace/entityId)
+    (:required [:secondhand-resale-marketplace/entityId :secondhand-resale-marketplace/salePrice :secondhand-resale-marketplace/transactionStatus :secondhand-resale-marketplace/completedAt :secondhand-resale-marketplace/disputeEscalated :secondhand-resale-marketplace/consignmentPayout])
+    (:invariant "Consignment payout is only issued after SaleTransaction.transactionStatus is 'completed' and no dispute is open.")
+    (:meaning "governs the payout calculation and timing for consignment sellers"))
+
+  (class :secondhand-resale-marketplace/StolenGoodsReport
+    (:extends [:kotoba/Resource])
+    (:implements [:secondhand-resale-marketplace/DomainGovernedArtifact])
+    (:primary-key :secondhand-resale-marketplace/entityId)
+    (:required [:secondhand-resale-marketplace/entityId :secondhand-resale-marketplace/reportSource :secondhand-resale-marketplace/reportStatus :secondhand-resale-marketplace/filedAt :secondhand-resale-marketplace/isConfirmed :secondhand-resale-marketplace/reporterIdentifier])
+    (:invariant "If ResaleItem.isHighValue is true, the item must remain in pre-listing state for at least 48 hours before MarketplaceListing activation.")
+    (:meaning "enforces a soft policy check requiring a holding period for high-value items before listing"))
+
+  (class :secondhand-resale-marketplace/ResalePolicyCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:secondhand-resale-marketplace/DomainGovernedArtifact])
+    (:primary-key :secondhand-resale-marketplace/entityId)
+    (:required [:secondhand-resale-marketplace/entityId :secondhand-resale-marketplace/checkName :secondhand-resale-marketplace/checkResult :secondhand-resale-marketplace/checkTimestamp :secondhand-resale-marketplace/isHardGate :secondhand-resale-marketplace/checkDetail])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single policy gate evaluation within the ResaleGovernor pipeline for a resale item."))
+
+  (relation :secondhand-resale-marketplace/hasAuthenticationVerdict
+    (:from :secondhand-resale-marketplace/ResaleItem)
+    (:to :secondhand-resale-marketplace/AuthenticationVerdict)
+    (:foreign-key :secondhand-resale-marketplace/entityId))
+
+  (relation :secondhand-resale-marketplace/listedAsMarketplaceListing
+    (:from :secondhand-resale-marketplace/AuthenticationVerdict)
+    (:to :secondhand-resale-marketplace/MarketplaceListing)
+    (:foreign-key :secondhand-resale-marketplace/entityId))
+
+  (relation :secondhand-resale-marketplace/resultedInSaleTransaction
+    (:from :secondhand-resale-marketplace/MarketplaceListing)
+    (:to :secondhand-resale-marketplace/SaleTransaction)
+    (:foreign-key :secondhand-resale-marketplace/entityId))
+
+  (relation :secondhand-resale-marketplace/flaggedByStolenGoodsReport
+    (:from :secondhand-resale-marketplace/ResaleItem)
+    (:to :secondhand-resale-marketplace/StolenGoodsReport)
+    (:foreign-key :secondhand-resale-marketplace/entityId))
+
+  (relation :secondhand-resale-marketplace/evaluatedByPolicyCheck
+    (:from :secondhand-resale-marketplace/ResaleItem)
+    (:to :secondhand-resale-marketplace/ResalePolicyCheck)
+    (:foreign-key :secondhand-resale-marketplace/entityId))
+
+  (action :secondhand-resale-marketplace/submit-item-for-intake
+    (:target :secondhand-resale-marketplace/ResaleItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ResaleItem record when a seller submits a second-hand item for marketplace intake."))
+
+  (action :secondhand-resale-marketplace/issue-authentication-verdict
+    (:target :secondhand-resale-marketplace/AuthenticationVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the authentication outcome for a resale item, including brand verification and counterfeit screening results."))
+
+  (action :secondhand-resale-marketplace/activate-marketplace-listing
+    (:target :secondhand-resale-marketplace/MarketplaceListing)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes an authenticated resale item as an active listing on the marketplace."))
+
+  (action :secondhand-resale-marketplace/confirm-sale-transaction
+    (:target :secondhand-resale-marketplace/SaleTransaction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a sale transaction as completed and triggers consignment payout processing."))
+
+  (action :secondhand-resale-marketplace/file-stolen-goods-report
+    (:target :secondhand-resale-marketplace/StolenGoodsReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files a report against a resale item suspected of being stolen or fenced goods."))
+
+  (action :secondhand-resale-marketplace/run-resale-policy-gate
+    (:target :secondhand-resale-marketplace/ResalePolicyCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a single policy gate check within the ResaleGovernor pipeline for a resale item."))
+
+)

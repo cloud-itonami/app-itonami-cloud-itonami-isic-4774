@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-477-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4774",
+  "ontologySha256": "aafeec7f7fef04f28440eface44bb65a05b4ffc95402b486dffea149b7bae1a3",
+  "ontologyMetadataSha256": "b38e50b13b929b3c6b5d3b6fffd6b9d41b7777791d4e050ee42fc77d1b3e2a1e",
+  "sdkTreeSha256": "8a49af49d8561c77c030dcd4b228bc24f92062de1dc2b0de103bb96cc3da36cc",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c0f14dfeaa950c402982623ba2e203706a795c08cc59b23490bdda1241924588"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "de7ed340c46cbaa77285cdef18738fd4a8806c99fe4ad57f24d9024ac9814a1a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "130a047dd6aaa0e3337f4686d530984a3bc5d3279bea90b82023e002c22fd240"
+    },
+    {
+      "path": "sdk/ontology/actions/activateMarketplaceListing.ts",
+      "sha256": "456217d4e8913d56b69d3b38bd7c85540f9704fd8783e0122115e626b716297a"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmSaleTransaction.ts",
+      "sha256": "643230ddb21288458045a56b762ab2a884061f2e32e5f6afd1fd2c76e1e29f3d"
+    },
+    {
+      "path": "sdk/ontology/actions/fileStolenGoodsReport.ts",
+      "sha256": "31e52f7e4c311de7934e26d8f209afc9c6c2c29689098c9668dbdce93bcdc47b"
+    },
+    {
+      "path": "sdk/ontology/actions/issueAuthenticationVerdict.ts",
+      "sha256": "4ff5ca8a05c06c150a3295d02c0752055619bc9794dbc9b1d0c6ddee44411a9d"
+    },
+    {
+      "path": "sdk/ontology/actions/runResalePolicyGate.ts",
+      "sha256": "0c4c224fafd55517e4b939936ad0431f758e4c6d7981fb10c85befbcc74ae384"
+    },
+    {
+      "path": "sdk/ontology/actions/submitItemForIntake.ts",
+      "sha256": "814ee767e09b3aaba093fa954aa5d246799f0794ed0b2ca2204d9991cfc66b6b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6bdc4c5e819db04c0d29a1a28e69e561dba0b53efbadd5d6c15adb07efd8d0c1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4886ef73f6aa298b8c3a37e51de8e9c99565ac0e93c61656192e5b1a1744200d"
+    },
+    {
+      "path": "sdk/ontology/objects/AuthenticationVerdict.ts",
+      "sha256": "e68bc9b4b43a81a2e1e030c2f3c2affa6c6edda1cbc2bad145a6155a43292944"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketplaceListing.ts",
+      "sha256": "4f16fe1b5545715514b36a19d2f6d5f5f3a0fac8a2c76f9802f596de6b5f2064"
+    },
+    {
+      "path": "sdk/ontology/objects/ResaleItem.ts",
+      "sha256": "f65c86fc20d148245b61e8759147d3a5125303fd392cc1eb8f4c93925871b907"
+    },
+    {
+      "path": "sdk/ontology/objects/ResalePolicyCheck.ts",
+      "sha256": "baa11b9a28e9fe0e8fbf7fabb14539bb90b7d93ad6e950dd5d8c6dcae8596a75"
+    },
+    {
+      "path": "sdk/ontology/objects/SaleTransaction.ts",
+      "sha256": "ff5773cc6deebe1b6d45b63cebe08e64aac626ab50966e5c59989e04b6d4dbb7"
+    },
+    {
+      "path": "sdk/ontology/objects/StolenGoodsReport.ts",
+      "sha256": "196066a780ac2e68af545163da835cdc584dedc6db3d57080d66831e03036181"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
