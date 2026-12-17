@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-4774" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-477-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.secondhandresalemarketplace" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic4774" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic4774" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Second-Hand Resale Marketplace Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for a peer-to-peer/consignment resale marketplace covering item intake, authentication, listing, and sale confirmation with structural defenses against stolen goods and counterfeits." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/secondhand-resale-marketplace-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-4774 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-4774: cloud-itonami-isic-4774" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic4774ToRepositoryAnchor",
+    "fromObject": "Isic4774SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic4774ToCanonicalParent",
+    "fromObject": "Isic4774SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-4774-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ResaleItem": "entityId",
-  "AuthenticationVerdict": "entityId",
-  "MarketplaceListing": "entityId",
-  "SaleTransaction": "entityId",
-  "StolenGoodsReport": "entityId",
-  "ResalePolicyCheck": "entityId"
+  "Isic4774SchemeEntry": "schemeEntryId",
+  "Isic4774ConceptNode": "conceptNodeId",
+  "Isic4774CrosswalkEdge": "crosswalkEdgeId",
+  "Isic4774Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-item-for-intake": {
-    "objectType": "ResaleItem",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic4774SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "issue-authentication-verdict": {
-    "objectType": "AuthenticationVerdict",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic4774ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "activate-marketplace-listing": {
-    "objectType": "MarketplaceListing",
-    "primaryKey": "entityId"
-  },
-  "confirm-sale-transaction": {
-    "objectType": "SaleTransaction",
-    "primaryKey": "entityId"
-  },
-  "file-stolen-goods-report": {
-    "objectType": "StolenGoodsReport",
-    "primaryKey": "entityId"
-  },
-  "run-resale-policy-gate": {
-    "objectType": "ResalePolicyCheck",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic4774CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -1,0 +1,78 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-4774
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic4774.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4774")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 11)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 757)
+    (:md/sha256 "aa4f804a22b2ced9b1a5cd35a545e2d59d72ffc2a377ad8d0680509bf4122254"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 1052)
+    (:md/sha256 "00a0ad6deaed08c8e7a323ce3370c4737975b398dcc2e749df90d565a823c607"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1822)
+    (:md/sha256 "60a00618b9faa529a3ee38d25e36a32c4a780aa27fe513b64f4fd12041e7fa02"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5100)
+    (:md/sha256 "cf744f160d185e25571b20f553cd16f11b06c9bd900ef762342d7c9bfe0a2e92"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1548)
+    (:md/sha256 "1c956cc76e3c86168a203c71e026653a1c1120d84e8f49636506ae55deb8ecff"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 4450)
+    (:md/sha256 "ceb6a77de08a1715383bafd8785b006996098aeb645762f6a77a6ad9804ed482"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 3388)
+    (:md/sha256 "27fc4275f252084c8eb24ccf40ca29a3ee88301af63fed4452595b88db42e176"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 5659)
+    (:md/sha256 "58daf5bab220fcd15b9576dee033b2f11810ced6c79a2b103b42777cc842a2ca"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "docs/operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 3463)
+    (:md/sha256 "0e75175979bf658af103bf44fa9f8b72ab1b48ca3e75f13ccad66f98c02ee339"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 1237)
+    (:md/sha256 "427f08bfc766cc766956490877b148dd0583cbc1516d33f37a2f25ecdf2128df"))
+
+)

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AuthenticationVerdict } from './AuthenticationVerdict.js';
-import type { StolenGoodsReport } from './StolenGoodsReport.js';
-import type { ResalePolicyCheck } from './ResalePolicyCheck.js';
+import type { Isic4774ConceptNode } from './Isic4774ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ResaleItem {
+export namespace Isic4774CrosswalkEdge {
   export type PropertyKeys =
-    | 'askingPrice'
-    | 'conditionGrade'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHighValue'
-    | 'itemCategory'
-    | 'itemTitle'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authenticationVerdicts: AuthenticationVerdict.ObjectSet;
-    readonly policyChecks: ResalePolicyCheck.ObjectSet;
-    readonly stolenGoodsReports: StolenGoodsReport.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4774ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AskingPrice'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly askingPrice: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConditionGrade'
+     *   display name: 'ConceptNodeId'
      */
-    readonly conditionGrade: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +58,15 @@ export namespace ResaleItem {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +82,33 @@ export namespace ResaleItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsHighValue'
+     *   display name: 'MappingRelation'
      */
-    readonly isHighValue: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemTitle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly itemTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace ResaleItem {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ResaleItem, ResaleItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4774CrosswalkEdge, Isic4774CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResaleItem.Props = keyof ResaleItem.Props,
-  > = $Osdk.Instance<ResaleItem, OPTIONS, K>;
+    K extends keyof Isic4774CrosswalkEdge.Props = keyof Isic4774CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4774CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ResaleItem.Props = keyof ResaleItem.Props,
+    K extends keyof Isic4774CrosswalkEdge.Props = keyof Isic4774CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ResaleItem extends $ObjectTypeDefinition {
+export interface Isic4774CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ResaleItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4774CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ResaleItem.ObjectSet;
-    props: ResaleItem.Props;
-    linksType: ResaleItem.Links;
-    strictProps: ResaleItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ResaleItem';
-    description: 'A second-hand item submitted by a seller for intake into the resale marketplace.';
-    displayName: 'Resale Item';
+    objectSet: Isic4774CrosswalkEdge.ObjectSet;
+    props: Isic4774CrosswalkEdge.Props;
+    linksType: Isic4774CrosswalkEdge.Links;
+    strictProps: Isic4774CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4774CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4774 concepts to external registries.';
+    displayName: 'ISIC-4774 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,32 +160,30 @@ export interface ResaleItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authenticationVerdicts: $ObjectMetadata.Link<AuthenticationVerdict, true>;
-      policyChecks: $ObjectMetadata.Link<ResalePolicyCheck, true>;
-      stolenGoodsReports: $ObjectMetadata.Link<StolenGoodsReport, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4774ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AskingPrice'
+       *   display name: 'CanonicalTargetId'
        */
-      askingPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConditionGrade'
+       *   display name: 'ConceptNodeId'
        */
-      conditionGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +193,15 @@ export interface ResaleItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +217,33 @@ export interface ResaleItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHighValue'
+       *   display name: 'MappingRelation'
        */
-      isHighValue: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      itemCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemTitle'
+       *   display name: 'RepositoryAnchorId'
        */
-      itemTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetConceptCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface ResaleItem extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ResaleItem';
+    rid: 'ri.Isic4774CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ResaleItem = {
+export const Isic4774CrosswalkEdge = {
   type: 'object',
-  apiName: 'ResaleItem',
+  apiName: 'Isic4774CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ResaleItem',
+    rid: 'ri.Isic4774CrosswalkEdge',
   },
-} satisfies ResaleItem & { internalDoNotUseMetadata: { rid: string } } as ResaleItem;
+} satisfies Isic4774CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4774CrosswalkEdge;
